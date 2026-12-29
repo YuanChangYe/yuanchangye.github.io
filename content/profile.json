@@ -8,8 +8,8 @@
   "school_url": "https://www.nus.edu.sg/",
   "advisor_url": "https://scholar.google.com/citations?user=lYK0wlsAAAAJ&hl=en",
   "bio": {
-    "en": "I’m a master’s student in Biomedical Informatics at the Yong Loo Lin School of Medicine, [National University of Singapore](school). I’ll begin my PhD in Fall 2027 under the supervision of [Prof. Kaidi Xu](advisor).",
-    "zh": "我在[新加坡国立大学](school)杨潞龄医学院攻读生物医学信息学硕士学位。我将于 2027 年秋季开始博士阶段的学习，导师是[Kaidi Xu 教授](advisor)。"
+    "en": "I’m a master’s student in Biomedical Informatics at the Yong Loo Lin School of Medicine, [National University of Singapore](school). I’ll begin my PhD at **City University of Hong Kong** in Fall 2027 under the supervision of [Prof. Kaidi Xu](advisor).",
+    "zh": "我在[新加坡国立大学](school)杨潞龄医学院攻读生物医学信息学硕士学位。我将于 2027 年秋季前往**香港城市大学**攻读博士学位，师从 [Kaidi Xu 教授](advisor)。"
   },
   "research": {
     "en": "My research focuses on **Uncertainty Quantification** and **Conformal Prediction** for language models.",
@@ -21,7 +21,7 @@
   },
   "cv": {
     "date": "December 2026",
-    "summary": "My research focuses on Uncertainty Quantification and Conformal Prediction for language models. I will begin my PhD in Fall 2027 under the supervision of [Prof. Kaidi Xu](advisor).",
+    "summary": "My research focuses on Uncertainty Quantification and Conformal Prediction for language models. I will begin my PhD at City University of Hong Kong in Fall 2027 under the supervision of [Prof. Kaidi Xu](advisor).",
     "projects": [
       {
         "name": "Risk control for selective question answering",
