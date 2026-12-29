@@ -135,7 +135,7 @@ intro = f"""<!doctype html>
         <img src="assets/yuanchang-ye.jpg" width="1279" height="1938" fetchpriority="high" alt="Yuanchang Ye 叶原畅">
       </figure>
       <div class="hero-text">
-      <h1 id="name"><span class="latin" lang="en"><span>Yuanchang</span> <span>Ye</span></span> <span class="han" lang="zh-Hans">叶原畅</span></h1>
+      <h1 id="name"><span class="latin" lang="en"><span>Yuanchang</span> <span>Ye</span></span></h1>
       <div class="bio">
         <p>{localized(profile['bio'])}</p>
         <p>{localized(profile['research'])}</p>

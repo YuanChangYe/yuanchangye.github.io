@@ -60,11 +60,9 @@ nav a:hover{color:#090c12}
 .photo{grid-column:1;grid-row:1}
 .photo img,.scene img{display:block;width:100%;height:auto}
 .scene img{object-fit:contain}
-h1{position:relative;display:flex;align-items:center;gap:18px;margin:0 0 12px;white-space:nowrap;width:max-content;max-width:100%}
+h1{display:flex;align-items:center;margin:0 0 12px;white-space:nowrap;width:max-content;max-width:100%}
 .latin{display:inline-block;font:400 clamp(44px,4.5vw,56px)/1.05 var(--comic);letter-spacing:.02em;text-shadow:2px 3px 0 var(--gold)}
 .latin>span{display:inline-block}
-.han{font:400 clamp(24px,2.55vw,32px)/1.05 var(--han);display:inline-block;position:relative}
-.han:after{content:'';position:absolute;top:102%;left:0;width:100%;height:5px;background:var(--red);clip-path:polygon(0% 33%,38% 2%,75% 4%,100% 43%,72% 48%,94% 80%,43% 60%,4% 89%)}
 .bio,.invite{font-size:clamp(15.5px,1.3vw,16.5px);line-height:1.49;letter-spacing:-.012em;text-wrap:pretty}
 .bio p+p{margin-top:10px}
 .bio b{font-weight:745}
@@ -245,8 +243,8 @@ pre{font:13px/1.58 ui-monospace,Consolas,monospace;background:#f6f4ef;border:1px
   .hero-text{align-self:center}
   .invite,.contacts{grid-column:1/-1}
   .photo,.scene{padding:4px}
-  h1{gap:13px;margin-bottom:10px}
-  .latin{font-size:4.55vw}.han{font-size:2.47vw}.bio{font-size:clamp(14px,1.55vw,16px);line-height:1.42}
+  h1{margin-bottom:10px}
+  .latin{font-size:4.55vw}.bio{font-size:clamp(14px,1.55vw,16px);line-height:1.42}
 }
 @media(max-width:840px){
   .header-row{min-height:65px}.brand span{display:inline}.utilities{gap:16px}
@@ -268,9 +266,8 @@ pre{font:13px/1.58 ui-monospace,Consolas,monospace;background:#f6f4ef;border:1px
   .hero{margin-top:24px;grid-template-columns:calc(29.33% + 3.9px) minmax(0,1fr);gap:18px 4%}
   .profile,.hero-text{display:contents}
   .scene,.photo{padding:3px;box-shadow:2px 2px var(--ink)}
-  h1{grid-column:1/-1;grid-row:2;gap:5vw;margin:6px 0 -4px}
+  h1{grid-column:1/-1;grid-row:2;margin:6px 0 -4px}
   .latin{font-size:clamp(35px,11vw,61px);text-shadow:2px 2px var(--gold)}
-  .han{font-size:clamp(21px,6.5vw,34px)}
   .contacts,.bio,.invite{grid-column:1/-1}.bio,.invite{font-size:16px;line-height:1.58}
   .invite{margin-top:-7px}
   .contacts{margin-top:-4px;gap:1px 17px;font-size:14px;padding-top:9px}
@@ -303,7 +300,7 @@ pre{font:13px/1.58 ui-monospace,Consolas,monospace;background:#f6f4ef;border:1px
   .header-row{min-height:60px;gap:5px}.brand{gap:3px}.brand svg{width:48px}.brand span{font-size:23px}
   .utilities{gap:10px}.btn-cv{padding:5px 10px;min-height:33px;font-size:14px;gap:5px;box-shadow:2px 2px}
   #language{font-size:14px;min-width:32px}#menubtn{font-size:20px;min-width:27px}
-  .han:after{height:5px}.contacts{gap:1px 18px;font-size:14px}.contacts a{gap:5px}.contacts a .ic{font-size:16px}
+  .contacts{gap:1px 18px;font-size:14px}.contacts a{gap:5px}.contacts a .ic{font-size:16px}
   .bio,.invite{font-size:15.5px}.bio p+p{margin-top:9px}.email a{font-size:14px}
   .paper h3{font-size:16px;line-height:1.32;letter-spacing:-.016em}
   .paper{grid-template-columns:33% minmax(0,1fr);column-gap:14px}.paper .venue{font-size:12.5px;padding:4px 7px}
@@ -325,7 +322,7 @@ pre{font:13px/1.58 ui-monospace,Consolas,monospace;background:#f6f4ef;border:1px
   @keyframes draw{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
   .latin span{animation:ink .44s cubic-bezier(.22,.72,.27,1) backwards}
   .latin span+span{animation-delay:.08s}
-  .han:after,.overview h2>span:after{transform-origin:left;animation:draw .41s .24s ease-out backwards}
+  .overview h2>span:after{transform-origin:left;animation:draw .41s .24s ease-out backwards}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
