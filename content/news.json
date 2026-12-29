@@ -1,0 +1,26 @@
+[
+  {
+    "date": "2026-12",
+    "paper": "s2rc",
+    "en": "Our [S²RC preprint] studies risk control under distribution shift.",
+    "zh": "新预印本 [S²RC] 探讨分布偏移下的分数分层风险控制。"
+  },
+  {
+    "date": "2026-11",
+    "paper": "sc-lec",
+    "en": "In [SC-LEC], we study how threshold selection affects the error rate among answers.",
+    "zh": "新预印本 [SC-LEC] 研究阈值不稳定性对作答风险的影响。"
+  },
+  {
+    "date": "2026-10",
+    "paper": "balancerag",
+    "en": "[BalanceRAG] appeared in *Findings of EMNLP 2026*.",
+    "zh": "[BalanceRAG] 发表在 *Findings of EMNLP 2026*。"
+  },
+  {
+    "date": "2026-08",
+    "paper": "conformal-p",
+    "en": "*Scientific Reports* published our [conformal p-values paper].",
+    "zh": "关于[共形 p 值与选择题问答]的论文发表于 *Scientific Reports*。"
+  }
+]

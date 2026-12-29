@@ -1,0 +1,120 @@
+{
+  "email": "yuancy04@u.nus.edu",
+  "orcid": "https://orcid.org/0009-0007-2495-7586",
+  "openreview": "https://openreview.net/profile?id=~Yuanchang_Ye1",
+  "dblp": "https://dblp.org/pid/405/6991.html",
+  "acl": "https://aclanthology.org/people/yuanchang-ye/",
+  "github": "https://github.com/YuanChangYe",
+  "school_url": "https://www.nus.edu.sg/",
+  "advisor_url": "https://scholar.google.com/citations?user=lYK0wlsAAAAJ&hl=en",
+  "bio": {
+    "en": "I’m a master’s student in Biomedical Informatics at the Yong Loo Lin School of Medicine, [National University of Singapore](school). I’ll begin my PhD in Fall 2027 under the supervision of [Prof. Kaidi Xu](advisor).",
+    "zh": "我在[新加坡国立大学](school)杨潞龄医学院攻读生物医学信息学硕士学位。我将于 2027 年秋季开始博士阶段的学习，导师是[Kaidi Xu 教授](advisor)。"
+  },
+  "research": {
+    "en": "My research focuses on **Uncertainty Quantification** and **Conformal Prediction** for language models.",
+    "zh": "我的研究方向是语言模型的**不确定性量化**与**共形预测**。"
+  },
+  "invitation": {
+    "en": "I’d love to collaborate! If you share these interests, please [email me](email).",
+    "zh": "如果你也对这些问题感兴趣，欢迎[给我发邮件](email)，一起探讨合作的可能。"
+  },
+  "cv": {
+    "date": "December 2026",
+    "summary": "My research focuses on Uncertainty Quantification and Conformal Prediction for language models. I will begin my PhD in Fall 2027 under the supervision of [Prof. Kaidi Xu](advisor).",
+    "projects": [
+      {
+        "name": "Risk control for selective question answering",
+        "dates": "Aug 2025 - Jun 2026",
+        "description": "Developed a bootstrap penalty for unstable answer thresholds. Compared uncertainty scores from model outputs and token probabilities on CommonsenseQA."
+      },
+      {
+        "name": "HealChat · Emotional support dialogue",
+        "dates": "Jun 2024 - Jun 2025",
+        "description": "Filtered dialogue data, extracted emotion features and used mixed precision with DeepSpeed to run the model on an NVIDIA A100."
+      }
+    ],
+    "skills": "Python, R, Rust, SQL, PyTorch, scikit-learn, Transformers, CUDA, Docker, Git, LaTeX"
+  },
+  "education": [
+    {
+      "date": {
+        "en": "Aug 2026 – Jun 2027 (expected)",
+        "zh": "2026 年 8 月 – 预计 2027 年 6 月"
+      },
+      "school": {
+        "en": "National University of Singapore",
+        "zh": "新加坡国立大学"
+      },
+      "faculty": {
+        "en": "Yong Loo Lin School of Medicine",
+        "zh": "杨潞龄医学院"
+      },
+      "place": {
+        "en": "Singapore",
+        "zh": "新加坡"
+      },
+      "degree": {
+        "en": "MSc in Biomedical Informatics",
+        "zh": "生物医学信息学硕士"
+      }
+    },
+    {
+      "date": {
+        "en": "Sep 2022 – Jun 2026",
+        "zh": "2022 年 9 月 – 2026 年 6 月"
+      },
+      "school": {
+        "en": "Zhejiang University of Finance & Economics",
+        "zh": "浙江财经大学"
+      },
+      "faculty": {
+        "en": "School of Data Science",
+        "zh": "数据科学学院"
+      },
+      "place": {
+        "en": "Hangzhou, China",
+        "zh": "中国杭州"
+      },
+      "degree": {
+        "en": "BSc in Data Science and Big Data Technology",
+        "zh": "数据科学与大数据技术学士"
+      }
+    }
+  ],
+  "topics": [
+    {
+      "id": "conformal",
+      "name": {
+        "en": "Conformal Prediction",
+        "zh": "共形预测"
+      },
+      "question": {
+        "en": "How small can a prediction set be at a fixed coverage?",
+        "zh": "怎样用尽量小的候选集覆盖正确答案？"
+      }
+    },
+    {
+      "id": "risk",
+      "name": {
+        "en": "Risk Control for Language Models",
+        "zh": "语言模型的风险控制"
+      },
+      "question": {
+        "en": "Can we limit errors as the mix of questions changes?",
+        "zh": "问题分布改变时，如何控制作答错误率？"
+      }
+    },
+    {
+      "id": "retrieval",
+      "name": {
+        "en": "Adaptive Retrieval",
+        "zh": "自适应检索"
+      },
+      "question": {
+        "en": "When is looking up evidence worth the cost?",
+        "zh": "什么时候值得为检索证据付出额外的成本？"
+      }
+    }
+  ]
+}

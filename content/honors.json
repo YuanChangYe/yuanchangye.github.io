@@ -1,0 +1,59 @@
+{
+  "individual": [
+    {
+      "year": "2026",
+      "title": {
+        "en": "Scholarship for Graduate Study at Leading Overseas Universities",
+        "zh": "2026年攻读国（境）外名校研究生奖学金"
+      }
+    },
+    {
+      "year": "2025",
+      "title": {
+        "en": "Meritorious Winner (M Award)",
+        "zh": "M 奖"
+      },
+      "cv_title": "Meritorious Winner",
+      "event": {
+        "en": "Mathematical Contest in Modeling (MCM/ICM)",
+        "zh": "美国大学生数学建模竞赛（MCM/ICM）"
+      }
+    },
+    {
+      "year": "2024, 2025",
+      "title": {
+        "en": "Academic Merit Scholarship",
+        "zh": "学业奖学金"
+      },
+      "event": {
+        "en": "Zhejiang University of Finance & Economics",
+        "zh": "浙江财经大学"
+      }
+    },
+    {
+      "year": "2024",
+      "title": {
+        "en": "Second Prize",
+        "zh": "二等奖"
+      },
+      "event": {
+        "en": "Teddy Cup Data Analysis Skills Competition",
+        "zh": "“泰迪杯”数据分析技能赛"
+      }
+    }
+  ],
+  "team": [
+    {
+      "en": "First Prize, university round of the “Internet+” Innovation and Entrepreneurship Competition",
+      "zh": "“互联网+”创新创业大赛校级一等奖"
+    },
+    {
+      "en": "Excellent Work Award, Baidu Paddle Large Model Application Innovation Competition",
+      "zh": "百度飞桨大模型应用创新赛优秀作品奖"
+    },
+    {
+      "en": "Third Prize, OPENAIGC Developer Competition (University Group)",
+      "zh": "OPENAIGC 开发者大赛高校组三等奖"
+    }
+  ]
+}

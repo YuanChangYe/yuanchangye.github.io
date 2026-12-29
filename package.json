@@ -1,0 +1,18 @@
+{
+  "name": "yuanchang-ye-homepage",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Academic homepage for Yuanchang Ye",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "python src/build.py && node src/render-cv.cjs",
+    "test": "node tests/site.cjs",
+    "preview": "python -m http.server 8090 --bind 127.0.0.1 --directory dist",
+    "check": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}
