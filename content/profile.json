@@ -12,8 +12,8 @@
     "zh": "我在[新加坡国立大学](school)杨潞龄医学院攻读生物医学信息学硕士学位。我将于 2027 年秋季前往**香港城市大学**攻读博士学位，师从 [Kaidi Xu 教授](advisor)。"
   },
   "research": {
-    "en": "My research focuses on **Uncertainty Quantification** and **Conformal Prediction** for language models.",
-    "zh": "我的研究方向是语言模型的**不确定性量化**与**共形预测**。"
+    "en": "My research focuses on **Uncertainty Quantification** and **Conformal Prediction** for large language models (LLMs).",
+    "zh": "我的研究方向是大语言模型（LLMs）的**不确定性量化**与**共形预测**。"
   },
   "invitation": {
     "en": "I’d love to collaborate! If you share these interests, please [email me](email).",
@@ -21,7 +21,7 @@
   },
   "cv": {
     "date": "December 2026",
-    "summary": "My research focuses on Uncertainty Quantification and Conformal Prediction for language models. I will begin my PhD at City University of Hong Kong in Fall 2027 under the supervision of [Prof. Kaidi Xu](advisor).",
+    "summary": "My research focuses on Uncertainty Quantification and Conformal Prediction for large language models (LLMs). I will begin my PhD at City University of Hong Kong in Fall 2027 under the supervision of [Prof. Kaidi Xu](advisor).",
     "projects": [
       {
         "name": "Risk control for selective question answering",
@@ -97,8 +97,8 @@
     {
       "id": "risk",
       "name": {
-        "en": "Risk Control for Language Models",
-        "zh": "语言模型的风险控制"
+        "en": "Risk Control for Large Language Models (LLMs)",
+        "zh": "大语言模型（LLMs）的风险控制"
       },
       "question": {
         "en": "Can we limit errors as the mix of questions changes?",

@@ -105,7 +105,7 @@ intro = f"""<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yuanchang Ye · 叶原畅 | National University of Singapore</title>
-  <meta name="description" content="Yuanchang Ye (叶原畅), MSc student at NUS Medicine. Research on Uncertainty Quantification, Conformal Prediction and Risk Control for language models.">
+  <meta name="description" content="Yuanchang Ye (叶原畅), MSc student at NUS Medicine. Research on Uncertainty Quantification, Conformal Prediction and Risk Control for large language models (LLMs).">
   <meta name="theme-color" content="#fffdf6">
   <link rel="icon" href="assets/yy.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
