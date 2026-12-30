@@ -27,6 +27,8 @@ from overviews import diagram, defs
 from cv import write_cv
 
 SITE_URL = "https://yuanchangye.github.io/"
+# Public IndexNow proof of site ownership. Building the site sends no notifications.
+INDEXNOW_KEY = "2110b6ab7715b7a831ca39b607e4ff1c"
 PAGE_TITLE = "Yuanchang Ye | Academic Homepage & CV"
 DESCRIPTION = (
     "Yuanchang Ye studies Uncertainty Quantification and Conformal Prediction for large language "
@@ -361,6 +363,7 @@ last = f"""
 </body>
 </html>"""
 save(SITE / "index.html", intro + overview + publications + last)
+(SITE / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
 # All language variants and section links share one indexable document.
 save(SITE / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml")
 save(
