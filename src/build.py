@@ -26,6 +26,14 @@ from graphics import ic, sprite
 from overviews import diagram, defs
 from cv import write_cv
 
+SITE_URL = "https://yuanchangye.github.io/"
+PAGE_TITLE = "Yuanchang Ye | Academic Homepage & CV"
+DESCRIPTION = (
+    "Yuanchang Ye studies Uncertainty Quantification and Conformal Prediction for large language "
+    "models at the National University of Singapore. View publications and CV."
+)
+github_handle = github.rstrip("/").rsplit("/", 1)[-1]
+
 # Copy only the assets used by the site. The repository itself is never served.
 PREVIEW.mkdir(exist_ok=True)
 (SITE / "assets").mkdir(parents=True, exist_ok=True)
@@ -85,18 +93,22 @@ def localized(obj):
 schema = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
+    "url": SITE_URL,
+    "name": PAGE_TITLE,
     "mainEntity": {
         "@type": "Person",
+        "@id": SITE_URL + "#person",
+        "url": SITE_URL,
         "name": "Yuanchang Ye",
-        "alternateName": "叶原畅",
+        "alternateName": ["叶原畅", github_handle],
         "email": "mailto:" + email,
         "affiliation": {"@type": "CollegeOrUniversity", "name": "National University of Singapore"},
         "alumniOf": {
             "@type": "CollegeOrUniversity",
             "name": "Zhejiang University of Finance and Economics",
         },
-        "sameAs": [orcid, review, dblp, acl],
-        "knowsAbout": ["Conformal prediction", "Risk control", "Retrieval-augmented generation"],
+        "sameAs": [orcid, review, dblp, acl, github],
+        "knowsAbout": ["Uncertainty Quantification", "Conformal Prediction", "Risk Control", "Retrieval-Augmented Generation"],
     },
 }
 intro = f"""<!doctype html>
@@ -104,8 +116,15 @@ intro = f"""<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yuanchang Ye · 叶原畅 | National University of Singapore</title>
-  <meta name="description" content="Yuanchang Ye (叶原畅), MSc student at NUS Medicine. Research on Uncertainty Quantification, Conformal Prediction and Risk Control for large language models (LLMs).">
+  <title>{esc(PAGE_TITLE)}</title>
+  <meta name="description" content="{esc(DESCRIPTION)}">
+  <link rel="canonical" href="{SITE_URL}">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="{SITE_URL}">
+  <meta property="og:title" content="{esc(PAGE_TITLE)}">
+  <meta property="og:description" content="{esc(DESCRIPTION)}">
+  <meta property="og:image" content="{SITE_URL}assets/yuanchang-ye.jpg">
+  <meta property="og:image:alt" content="Yuanchang Ye">
   <meta name="theme-color" content="#fffdf6">
   <link rel="icon" href="assets/yy.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -318,7 +337,7 @@ last = f"""
   <div class="wrap foot">
     <div><span class="sig">Yuanchang Ye</span> <span>© {profile['cv']['date'][-4:]}</span></div>
     <a href="mailto:{email}">{ic('mail')}{email}</a>
-    {ext(github,'GitHub'+ic('up'),'github-link')}
+    {ext(github,'GitHub <span>@'+esc(github_handle)+'</span>'+ic('up'),'github-link')}
     <a href="#about" class="to-top">{both('Back to top','回到顶部')}{ic('back')}</a>
   </div>
 </footer>
@@ -342,6 +361,15 @@ last = f"""
 </body>
 </html>"""
 save(SITE / "index.html", intro + overview + publications + last)
+# All language variants and section links share one indexable document.
+save(SITE / "robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml")
+save(
+    SITE / "sitemap.xml",
+    f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{SITE_URL}</loc></url>
+</urlset>""",
+)
 save(SITE / "assets" / "publications.bib", "\n\n".join(p["bib"] for p in papers))
 (SITE / ".nojekyll").touch()
 write_cv()

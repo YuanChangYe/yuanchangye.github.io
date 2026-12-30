@@ -297,6 +297,7 @@ pre{font:13px/1.58 ui-monospace,Consolas,monospace;background:#f6f4ef;border:1px
   .email{width:100%}
 }
 @media(max-width:460px){
+  .foot .github-link span{display:none}
   .header-row{min-height:60px;gap:5px}.brand{gap:3px}.brand svg{width:48px}.brand span{font-size:23px}
   .utilities{gap:10px}.btn-cv{padding:5px 10px;min-height:33px;font-size:14px;gap:5px;box-shadow:2px 2px}
   #language{font-size:14px;min-width:32px}#menubtn{font-size:20px;min-width:27px}

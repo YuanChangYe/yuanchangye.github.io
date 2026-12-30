@@ -6,11 +6,13 @@ const path = require('node:path');
 const { once } = require('node:events');
 const { chromium } = require('playwright-core');
 const papers = require('../content/papers.json');
+const { github } = require('../content/profile.json');
 
 const mime = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
   '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png',
   '.woff2': 'font/woff2', '.pdf': 'application/pdf', '.bib': 'application/x-bibtex',
+  '.txt': 'text/plain', '.xml': 'application/xml',
 };
 
 async function serve() {
@@ -31,6 +33,29 @@ async function serve() {
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   return server;
+}
+
+async function checkSearchMetadata(page, origin) {
+  const home = 'https://yuanchangye.github.io/';
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), home);
+  assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), home);
+  const profile = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  assert.equal(profile.url, home);
+  assert.equal(profile.mainEntity.url, home);
+  assert.ok(profile.mainEntity.sameAs.includes(github));
+  assert.ok(profile.mainEntity.alternateName.includes(new URL(github).pathname.slice(1)));
+
+  const robots = await page.request.get(origin + '/robots.txt');
+  assert.ok(robots.ok());
+  assert.ok((await robots.text()).split('\n').includes('Sitemap: ' + home + 'sitemap.xml'));
+  const sitemap = await page.request.get(origin + '/sitemap.xml');
+  assert.ok(sitemap.ok());
+  const urls = await page.evaluate(xml => {
+    const doc = new DOMParser().parseFromString(xml, 'application/xml');
+    const entries = doc.getElementsByTagNameNS('http://www.sitemaps.org/schemas/sitemap/0.9', 'loc');
+    return Array.from(entries, node => node.textContent);
+  }, await sitemap.text());
+  assert.deepEqual(urls, [home]);
 }
 
 async function checkPapers(page) {
@@ -118,6 +143,9 @@ async function main() {
     await page.route('**/*', route => new URL(route.request().url()).origin === origin
       ? route.continue() : route.abort());
     await page.goto(origin);
+    await checkSearchMetadata(page, origin);
+    const title = await page.title();
+    assert.match(title, /Yuanchang Ye.*Academic Homepage/);
     const cv = new URL(await page.locator('a.btn-cv').getAttribute('href'), origin);
     assert.equal(cv.origin, origin);
     const pdf = await page.request.get(cv.href);
@@ -126,11 +154,16 @@ async function main() {
     for (const lang of ['en', 'zh-Hans']) {
       if (lang !== 'en') await page.click('#language');
       assert.equal(await page.getAttribute('html', 'lang'), lang);
-      if (lang === 'zh-Hans') assert.match(await page.locator('#count').innerText(), /研究/);
+      if (lang === 'zh-Hans') {
+        assert.match(await page.locator('#count').innerText(), /研究/);
+        assert.match(await page.title(), /学术主页/);
+      }
       for (const width of [320, 390, 768, 1280, 1440]) await checkLayout(page, width);
     }
+    await page.click('#language');
+    assert.equal(await page.title(), title);
     assert.deepEqual(errors, []);
-    console.log(`Passed: ${papers.length} papers, filters, overview, BibTeX, CV, two languages, five widths.`);
+    console.log(`Passed: search metadata, sitemap, ${papers.length} papers, filters, overview, BibTeX, CV, two languages, five widths.`);
   } finally {
     server.close();
     await browser?.close();

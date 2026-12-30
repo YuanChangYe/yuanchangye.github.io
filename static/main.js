@@ -4,6 +4,7 @@
   const $ = (q, root = document) => root.querySelector(q);
   const $$ = (q, root = document) => Array.from(root.querySelectorAll(q));
   const html = document.documentElement;
+  const englishTitle = document.title;
   const chinese = () => html.lang.startsWith('zh');
   const t = (en, zh) => chinese() ? zh : en;
   const menu = $('#nav'), toggle = $('#menubtn');
@@ -128,7 +129,7 @@
     $$('[data-label-en]').forEach(el => el.setAttribute('aria-label', t(el.dataset.labelEn,el.dataset.labelZh)));
     year.options[0].textContent = t('All years','全部年份');
     query.placeholder = t('Title, author, venue…','搜索题名、作者或刊会…');
-    document.title = t('Yuanchang Ye · 叶原畅 | National University of Singapore','叶原畅 · Yuanchang Ye | 新加坡国立大学');
+    document.title = t(englishTitle, '叶原畅 | 学术主页与简历 · Yuanchang Ye');
     renderPapers();
   }
   $('#language').onclick = () => {
